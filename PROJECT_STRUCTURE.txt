@@ -1,0 +1,115 @@
+fingerprint-browser/
+├── src/
+│   ├── main/                          # Electron 主进程
+│   │   ├── index.ts                   # 主进程入口
+│   │   ├── browser/                   # 浏览器控制
+│   │   │   ├── BrowserController.ts
+│   │   │   ├── FingerprintEngine.ts
+│   │   │   └── injections/            # 注入脚本
+│   │   │       ├── canvas.ts
+│   │   │       ├── webgl.ts
+│   │   │       ├── audio.ts
+│   │   │       └── navigator.ts
+│   │   ├── database/                  # 数据库
+│   │   │   ├── Database.ts
+│   │   │   ├── models/
+│   │   │   │   ├── Profile.ts
+│   │   │   │   ├── Proxy.ts
+│   │   │   │   └── Session.ts
+│   │   │   └── migrations/
+│   │   ├── managers/                  # 管理器
+│   │   │   ├── ProfileManager.ts
+│   │   │   ├── ProxyManager.ts
+│   │   │   └── SessionManager.ts
+│   │   ├── api/                       # API 服务
+│   │   │   ├── server.ts
+│   │   │   ├── routes/
+│   │   │   │   ├── profiles.ts
+│   │   │   │   ├── browsers.ts
+│   │   │   │   └── proxies.ts
+│   │   │   └── websocket.ts
+│   │   └── utils/                     # 工具函数
+│   │       ├── fingerprint.ts
+│   │       ├── logger.ts
+│   │       └── validator.ts
+│   │
+│   ├── renderer/                      # Electron 渲染进程 (React)
+│   │   ├── index.html
+│   │   ├── main.tsx
+│   │   ├── App.tsx
+│   │   ├── components/                # React 组件
+│   │   │   ├── ProfileList/
+│   │   │   │   ├── index.tsx
+│   │   │   │   └── ProfileCard.tsx
+│   │   │   ├── ProfileEditor/
+│   │   │   │   ├── index.tsx
+│   │   │   │   ├── BasicInfo.tsx
+│   │   │   │   ├── FingerprintConfig.tsx
+│   │   │   │   └── ProxyConfig.tsx
+│   │   │   ├── BrowserWindow/
+│   │   │   │   └── index.tsx
+│   │   │   ├── ProxyManager/
+│   │   │   │   └── index.tsx
+│   │   │   └── Dashboard/
+│   │   │       └── index.tsx
+│   │   ├── hooks/                     # React Hooks
+│   │   │   ├── useProfiles.ts
+│   │   │   ├── useBrowsers.ts
+│   │   │   └── useWebSocket.ts
+│   │   ├── store/                     # 状态管理
+│   │   │   ├── index.ts
+│   │   │   ├── profileSlice.ts
+│   │   │   └── browserSlice.ts
+│   │   ├── services/                  # API 调用
+│   │   │   ├── api.ts
+│   │   │   └── websocket.ts
+│   │   └── styles/                    # 样式
+│   │       └── global.css
+│   │
+│   └── shared/                        # 共享代码
+│       ├── types/                     # TypeScript 类型定义
+│       │   ├── fingerprint.ts
+│       │   ├── profile.ts
+│       │   ├── proxy.ts
+│       │   └── api.ts
+│       └── constants/                 # 常量
+│           ├── fingerprint.ts
+│           └── config.ts
+│
+├── data/                              # 运行时数据
+│   ├── database.db
+│   ├── profiles/
+│   └── exports/
+│
+├── logs/                              # 日志文件
+│
+├── resources/                         # 资源文件
+│   ├── icons/
+│   └── templates/                     # 指纹模板
+│       ├── windows.json
+│       ├── macos.json
+│       └── linux.json
+│
+├── dist/                              # 编译输出
+│   ├── main/
+│   └── renderer/
+│
+├── tests/                             # 测试文件
+│   ├── unit/
+│   └── integration/
+│
+├── docs/                              # 文档
+│   ├── API.md
+│   ├── FINGERPRINT_GUIDE.md
+│   └── DEVELOPMENT.md
+│
+├── .gitignore
+├── .eslintrc.json
+├── tsconfig.json
+├── tsconfig.main.json
+├── tsconfig.renderer.json
+├── vite.config.ts
+├── electron-builder.json
+├── package.json
+├── README.md
+└── ARCHITECTURE.md
